@@ -1,0 +1,44 @@
+"use client";
+
+import {
+  Home,
+  LayoutDashboard,
+  AlertTriangle,
+  ShieldAlert,
+  Truck,
+  Wrench,
+  ListChecks,
+  Users,
+  ShieldCheck,
+  FileText,
+  MapPin,
+  GraduationCap,
+  ClipboardCheck,
+  FlaskConical,
+  Link2,
+  type LucideProps,
+} from "lucide-react";
+import type { IconName } from "@/lib/nav";
+
+const ICONS: Record<IconName, React.ComponentType<LucideProps>> = {
+  Home,
+  LayoutDashboard,
+  AlertTriangle,
+  ShieldAlert,
+  Truck,
+  Wrench,
+  ListChecks,
+  Users,
+  ShieldCheck,
+  FileText,
+  MapPin,
+  GraduationCap,
+  ClipboardCheck,
+  FlaskConical,
+  Link2,
+};
+
+export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
+  const Cmp = ICONS[name];
+  return <Cmp {...props} />;
+}
