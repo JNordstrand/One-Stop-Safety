@@ -1,120 +1,28 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { NAV_ITEMS } from "@/lib/nav";
-import { Icon } from "@/components/icon";
-
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname();
-
-  return (
-    <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4">
-      {NAV_ITEMS.map((item) => {
-        const href = item.slug ? `/${item.slug}` : "/";
-        const active = pathname === href;
-        return (
-          <Link
-            key={href}
-            href={href}
-            onClick={onNavigate}
-            className={[
-              "group flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors",
-              active
-                ? "bg-brand-50 text-brand-700"
-                : "text-ink-600 hover:bg-ink-50 hover:text-ink-900",
-            ].join(" ")}
-          >
-            <Icon
-              name={item.icon}
-              size={18}
-              strokeWidth={2}
-              className={active ? "text-brand-600" : "text-ink-400 group-hover:text-ink-600"}
-            />
-            <span className="truncate">{item.label}</span>
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
-export function Sidebar() {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  return (
-    <>
-      {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-ink-100 bg-white lg:flex">
-        <div className="flex h-16 items-center gap-2 border-b border-ink-100 px-5">
-          <BrandMark />
-        </div>
-        <NavLinks />
-        <div className="border-t border-ink-100 px-5 py-4 text-xs text-ink-400">
-          One Stop Safety &copy; {new Date().getFullYear()}
-        </div>
-      </aside>
-
-      {/* Mobile top bar trigger + drawer */}
-      <div className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-ink-100 bg-white px-4 lg:hidden">
-        <button
-          aria-label="Open menu"
-          onClick={() => setOpen(true)}
-          className="rounded-md p-2 text-ink-500 hover:bg-ink-50"
-        >
-          <Menu size={22} />
-        </button>
-        <BrandMark compact />
-      </div>
-
-      {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-ink-950/40"
-            onClick={() => setOpen(false)}
-          />
-          <div className="absolute inset-y-0 left-0 flex w-72 flex-col bg-white shadow-xl">
-            <div className="flex h-16 items-center justify-between border-b border-ink-100 px-5">
-              <BrandMark compact />
-              <button
-                aria-label="Close menu"
-                onClick={() => setOpen(false)}
-                className="rounded-md p-2 text-ink-500 hover:bg-ink-50"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <NavLinks onNavigate={() => setOpen(false)} />
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
-function BrandMark({ compact = false }: { compact?: boolean }) {
-  return (
-    <Link href="/" className="flex items-center gap-2">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-bold text-white">
-        OS
-      </span>
-      {!compact && (
-        <span className="flex flex-col leading-tight">
-          <span className="text-[13px] font-bold uppercase tracking-wide text-ink-900">
-            One Stop
-          </span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-600">
-            Safety
-          </span>
-        </span>
-      )}
-    </Link>
-  );
+{
+  "name": "onestopsafety-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "lucide-react": "0.446.0"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.39",
+    "tailwindcss": "3.4.6",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.15"
+  }
 }
